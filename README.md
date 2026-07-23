@@ -139,3 +139,14 @@ prisma/
 - **The rate limiter and TTL cache are in-memory** — they only work correctly on a single process/instance of the app. If the app ran across multiple instances (e.g. behind a load balancer), each instance would have its own counter and the global limit wouldn't actually be enforced. The correct fix for production would be a shared store (e.g. Redis).
 - **YouTube quota** — 100 searches/day with the free key; repeated manual testing can exhaust the quota quickly.
 - **No async processing (job queue)** — the YouTube search + AI verification run synchronously within the same request. For larger volumes, a queue (e.g. BullMQ + Redis) and a `PENDING`/`DONE` status with client-side polling would be needed.
+
+## 9. Not implemented
+
+Left out consciously to prioritize the core flow, listed here for transparency:
+
+- **Async job processing / `PENDING` status with polling** — see limitation above; the search runs synchronously today.
+- **Unit tests for `YouTubeClient` (retry/timeout) and `ProductService` (persistence with mocks)** — the current test suite covers `query-builder`, `resolveMatch`, and `AiVerdictSchema`, but not the network-retry logic or the DB-write branching directly.
+- **Structured logging (pino)**.
+- **`/audit` page** — a history view of past searches/verdicts.
+- **Dockerized app container** — `docker-compose.yml` only runs MySQL; the app itself runs via `npm run dev` outside Docker.
+- **`duration` field on `VideoCandidate`** — was optional in the original spec, not stored.
