@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer {
+  .container {
+    @apply mx-auto max-w-7xl px-4;
+  }
+
+  .list-header {
+    @apply border px-2 py-3 font-bold;
   }
 }
 
+@media (prefers-color-scheme: dark) {
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-gray-950);
+  color: var(--color-white);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Loader */
+.loader {
+  width: fit-content;
+  font-size: 40px;
+  line-height: 1.5;
+  font-family: system-ui, sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0000;
+  -webkit-text-stroke: 1px #fff;
+  background:
+    radial-gradient(1.13em at 50% 1.6em, #fff 99%, #0000 101%) calc(50% - 1.6em)
+      0/3.2em 100% text,
+    radial-gradient(1.13em at 50% -0.8em, #0000 99%, #fff 101%) 50% 0.8em/3.2em
+      100% repeat-x text;
+  animation: l9 2s linear infinite;
+}
+.loader:before {
+  content: "Loading";
+}
+@keyframes l9 {
+  to {
+    background-position:
+      calc(50% + 1.6em) 0,
+      calc(50% + 3.2em) 0.8em;
+  }
 }

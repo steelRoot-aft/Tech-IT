@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+  name String
+  category String
+  youtubeUrl String? @map("youtube_url")
+  youtubeVideoId String? @unique @map("youtube_video_id")
+  youtube_found_at DateTime? @map("youtube_found_at")
+  aiVerified Boolean? @default(false) @map("ai_verified")
+  aiAccuracy Float? @map("ai_accuracy")
+  aiExplanation String? @db.Text @map("ai_explanation")
+  lastCheckedAt DateTime? @map("last_checked_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  candidates VideoCandidate[]
+
+  @@map("product")
+}
+
+model VideoCandidate {
+  id String @id @default(uuid())
+  productId          Int @map("product_id")
+  product            Product  @relation(fields: [productId], references: [id])
+  videoId            String    @map("video_id")
+  title              String
+  channel            String
+  publishedAt        DateTime?  @map("published_at")
+  descriptionSnippet String?  @db.Text @map("description_snippet")
+  rawPayload         Json? @map("raw_payload")
+  createdAt          DateTime @default(now()) @map("created_at")
+  lastSeenAt         DateTime @updatedAt @map("last_seen_at")
+
+@@unique([productId, videoId])
+  @@map("video_candidate")
+}
